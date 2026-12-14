@@ -1,0 +1,169 @@
+{
+  "slug": "baric-2026",
+  "domain": "smestajbaric.rs",
+  "title": {
+    "sr": "Smeštaj za Barič",
+    "en": "Housing for Barič"
+  },
+  "tagline": {
+    "sr": "Volonterska stranica koja povezuje ljude koji nude smeštaj sa porodicama iz Bariča koje su ostale bez doma posle eksplozije 12. decembra 2026. Najpotrebniji je smeštaj u Obrenovcu i bližoj okolini — da porodice ostanu blizu posla, škole i svojih kuća. Dobrodošla je i svaka druga ponuda. Ovo je dopuna smeštaju koji organizuju opština Obrenovac, Grad Beograd i Crveni krst — za njihov smeštaj pozovite 064/127-66-00 (opština Obrenovac).",
+    "en": "A volunteer site connecting people who offer accommodation with families from Barič left without a home after the explosion of 12 December 2026. Housing in or near Obrenovac is needed most, so families can stay close to work, school and their homes. Every other offer is welcome too. It supplements the shelter organised by Obrenovac municipality, the City of Belgrade and the Red Cross — for their shelter call 064/127-66-00 (Obrenovac municipality)."
+  },
+  "accent": "#1f5f99",
+  "languages": [
+    "sr-Latn",
+    "sr-Cyrl",
+    "en"
+  ],
+  "updated": "2026-12-14",
+  "retentionUntil": "2027-06-30",
+  "controller": "Vladimir Marković",
+  "maxPerMinute": 20,
+  "rateLimit": {
+    "perIp10min": 5,
+    "perIpDay": 20,
+    "ipHeader": "cf-connecting-ip"
+  },
+  "supabase": {
+    "url": "https://rzrnidqwrhcvukezhlbd.supabase.co",
+    "key": "sb_publishable_Q9wE4IN0LiyoWBpDOHx6_g_TU50XBXG"
+  },
+  "coordinator": {
+    "email": "smestaj.baric@gmail.com",
+    "phone": "",
+    "hours": {
+      "sr": "pišite u bilo koje doba — odgovaramo svakog dana",
+      "en": "write any time — we reply every day"
+    }
+  },
+  "alerts": {
+    "email": "smestaj.baric@gmail.com",
+    "fromName": "Smestaj Baric",
+    "maxPerHour": 10,
+    "digestUtcHour": 8,
+    "subjects": {
+      "housing_offer": "Nova ponuda smeštaja",
+      "housing_request": "Novi zahtev za smeštaj"
+    }
+  },
+  "modules": [
+    "housing_offer",
+    "housing_request"
+  ],
+  "home": [
+    {
+      "module": "housing_offer",
+      "view": "form",
+      "style": "primary"
+    },
+    {
+      "module": "housing_request",
+      "view": "form",
+      "style": "primary"
+    }
+  ],
+  "matching": {
+    "from": "housing_request",
+    "to": "housing_offer",
+    "refField": "offer_ref",
+    "suggest": {
+      "size": [
+        "household_size",
+        "capacity"
+      ],
+      "requires": [
+        [
+          "children",
+          "children_ok"
+        ],
+        [
+          "has_pets",
+          "pets_ok"
+        ],
+        [
+          "needs_accessible",
+          "accessible"
+        ]
+      ],
+      "need": "needed_from",
+      "from": "available_from",
+      "until": "available_until",
+      "area": [
+        "preferred_area",
+        "area"
+      ],
+      "share": "share_ok"
+    }
+  },
+  "contacts": [
+    {
+      "label": {
+        "sr": "Opština Obrenovac — informacije o evakuaciji i pomoći",
+        "en": "Obrenovac municipality — evacuation and aid information"
+      },
+      "phone": "064/127-66-00",
+      "verified": true
+    },
+    {
+      "label": {
+        "sr": "Kol centar Štaba za vanredne situacije (i Crveni krst, psiholog)",
+        "en": "Emergency Staff call centre (incl. Red Cross, psychologist)"
+      },
+      "phone": "011/696-31-99",
+      "verified": true
+    },
+    {
+      "label": {
+        "sr": "Policija",
+        "en": "Police"
+      },
+      "phone": "192",
+      "verified": true
+    },
+    {
+      "label": {
+        "sr": "Vatrogasci",
+        "en": "Fire brigade"
+      },
+      "phone": "193",
+      "verified": true
+    },
+    {
+      "label": {
+        "sr": "Hitna pomoć",
+        "en": "Ambulance"
+      },
+      "phone": "194",
+      "verified": true
+    }
+  ],
+  "links": [
+    {
+      "label": {
+        "sr": "Opština Obrenovac — zvanična obaveštenja",
+        "en": "Obrenovac municipality — official notices"
+      },
+      "url": "https://obrenovac.rs/"
+    },
+    {
+      "label": {
+        "sr": "Crveni krst Srbije — zvanični sajt (račun za pomoć)",
+        "en": "Red Cross of Serbia — official site (aid account)"
+      },
+      "url": "https://www.redcross.org.rs/"
+    },
+    {
+      "label": {
+        "sr": "Pomoć za Barič — mapa donacija i davanja krvi (volonterski sajt)",
+        "en": "Pomoć za Barič — donations and blood donation map (volunteer site)"
+      },
+      "url": "https://pomoczabaric.com/"
+    }
+  ],
+  "pages": [
+    "info",
+    "safety",
+    "privacy"
+  ],
+  "build": "329e281b4d"
+}
